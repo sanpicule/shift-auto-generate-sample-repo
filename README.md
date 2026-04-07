@@ -90,3 +90,30 @@ python src/scheduler.py 2026 4 --request G:10:NIGHT --request G:24:NIGHT
 - 存在しないスタッフIDや対象月外の日付を指定するとエラーになります
 - リクエストを増やしすぎると他の制約と両立できずシフトが組めないことがあります
 
+---
+
+## クラウドへデプロイする
+
+[Streamlit Community Cloud](https://share.streamlit.io) を使えば、無料でこのアプリをインターネット上に公開できます。
+
+### 手順
+
+1. [share.streamlit.io](https://share.streamlit.io) にアクセスし、GitHub アカウントでログイン
+2. **「Create app」** をクリック
+3. 以下の通り設定する
+
+   | 項目 | 値 |
+   |---|---|
+   | Repository | `sanpicule/shift-auto-generate-sample-repo` |
+   | Branch | `main` |
+   | Main file path | `src/app.py` |
+
+4. **「Deploy!」** ボタンを押す
+
+数分後に自動でビルドが完了し、公開 URL が発行されます。
+
+### 注意
+
+- `requirements.txt` に記載のパッケージは自動インストールされます
+- `.env` に書いた API キーなどは、Streamlit Cloud の **Secrets 管理**（Settings → Secrets）に同様の形式で設定してください
+
